@@ -12,9 +12,6 @@ logging.basicConfig(filename="api.log", filemode="a", level=logging.INFO)
 #Creamos el Logger (permite el registro en la bitácora)
 LOGGER = logging.getLogger(__name__)
 
-
-
-
 #-.-.-.-.Bearer Token implementation-.-.-.-.-.
 TOKEN = "1234856789ABCD" #rotar cada cierto tiempo
 
@@ -37,7 +34,6 @@ def check_token():
 
 #-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
 
-
 #ruta all users GET http://ip:port/v1/users
 @app.get("/v1/users")
 def get_users():
@@ -45,8 +41,6 @@ def get_users():
     users_json=[{"name":t.name, "age":t.age} for t in get_data()]
     LOGGER.info("OPERATION OK: Método GET users ejecutado correctamente")
     return jsonify(users_json),200
-    
-
 
 #ruta insert user POST http://ip:port/v1/users
 @app.post("/v1/users")
@@ -55,7 +49,6 @@ def insert_user():
     if not check_token():
         LOGGER.warning("AUTH NOT SUCCESS: Bearer token incorrecto")
         return jsonify({"message":"No autorizado"}),401
-
 
     #get body request client
     get_body=request.get_json()
@@ -85,7 +78,6 @@ def insert_user():
 
     else: # si no existe
         return jsonify({"message":"falta body"}),400
-
 
 #inicia api
 if __name__=="__main__":
